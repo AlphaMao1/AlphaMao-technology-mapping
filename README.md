@@ -41,7 +41,6 @@ Phase 5  质量验证 & 报告  → 文字报告 + 溯源验证表
 
 | 案例 | 目录 | 技术路线数 |
 |------|------|-----------|
-| 中性原子量子计算 | `examples/01_neutral_atom_qc/` | 3 |
 | 类脑智能 (Neuromorphic Computing) | `examples/02_neuromorphic_computing/` | 6 |
 | 磁约束核聚变 (MCF) | `examples/03_magnetic_confinement_fusion/` | 4 |
 | 脑机接口 (BCI) | `examples/04_brain_computer_interface/` | 5 |
@@ -61,7 +60,6 @@ technology-mapping/
 │   ├── visual_spec.md          # 可视化 + 布局约束规范
 │   └── vc_framework.md         # VC 分析框架
 └── examples/
-    ├── 01_neutral_atom_qc/
     ├── 02_neuromorphic_computing/
     ├── 03_magnetic_confinement_fusion/
     └── 04_brain_computer_interface/
