@@ -1,70 +1,39 @@
-# Technology Mapping Skill
+# Technology Mapping
 
-> 从一个技术关键词出发，自动生成前沿技术领域的**技术全景图谱**。
+> 推荐安装入口：[`AlphaMao_Skills/skills/technology-mapping`](https://github.com/AlphaMao1/AlphaMao_Skills/tree/main/skills/technology-mapping)
 
-面向 VC 技术尽调场景：搜索全球创业公司 → 逆向溯源创始人 PhD 导师 → 追溯到领域奠基人 → Graphviz 出图。
+从一个硬科技关键词出发，生成技术源流、学术谱系和商业化图谱。
 
-## 核心产出
+硬科技投资里，真正难的不是列公司名单，而是看懂一条技术路线从哪里来、由哪些学者和实验室推动、哪些创业公司继承了这条路线、商业化分叉在哪里。这个 Skill 用 Agent 把这套 mapping 流程系统化。
 
-一张 SVG 矢量图谱，包含：
+## 适合
 
-- **学者节点**（蓝色）— 按师承链纵向排列，上方为导师
-- **公司节点**（绿色/粉色）— 标注"继承/自主/独立/回归"技术来源
-- **技术概念节点**（紫色）— 每条技术路线的核心特征
-- **里程碑节点**（黄色）— 重大事件时间锚点
-- **流派聚类**（虚线框）— 按技术路线分组
+- VC / 投资人做硬科技赛道扫描
+- 研究量子计算、核聚变、AI Agent、机器人、生物技术等前沿技术
+- 梳理学术源头、师承链、创业团队和商业化路线
+- 输出一张能解释领域结构的技术全景图
 
-每条线都可验证。师承关系优先通过 Wikidata P184 查询，不足时 Web 搜索补充。
+## 怎么触发
 
-## 工作流（6 阶段）
-
-```
-Phase 0  领域适应        → domain_profile + 锚点验证
-Phase 1  全球目标发现    → 公司/学者/里程碑清单
-Phase 2  逆向溯源        → PhD advisor chain 追溯
-Phase 3  剪枝 & 聚类     → 按技术路线分流派
-Phase 4  可视化输出      → Graphviz SVG 图谱
-Phase 5  质量验证 & 报告  → 文字报告 + 溯源验证表
+```text
+做一个技术 mapping
+帮我画一下这个赛道的技术全景图
+研究一下这个硬科技方向的源流
+做一张 technology map
 ```
 
-## 依赖
+## 安装
 
-| 依赖 | 安装 |
-|------|------|
-| Graphviz 系统 | `winget install Graphviz.Graphviz` |
-| graphviz Python 库 | `pip install graphviz` |
-| requests Python 库 | `pip install requests` |
-
-## 参考案例
-
-以下案例由此 Skill 生成，供参考：
-
-| 案例 | 目录 | 技术路线数 |
-|------|------|-----------|
-| 类脑智能 (Neuromorphic Computing) | `examples/02_neuromorphic_computing/` | 6 |
-| 磁约束核聚变 (MCF) | `examples/03_magnetic_confinement_fusion/` | 4 |
-| 脑机接口 (BCI) | `examples/04_brain_computer_interface/` | 5 |
-
-## 文件结构
-
-```
-technology-mapping/
-├── SKILL.md                    # 6 阶段工作流定义
-├── CHANGELOG.md                # 版本变更记录
-├── README.md                   # 本文件
-├── scripts/
-│   └── wikidata_client.py      # Wikidata P184 查询脚本
-├── references/
-│   ├── connection_strength.md  # 连接强度评估规范
-│   ├── data_schema.md          # 节点/边类型定义
-│   ├── visual_spec.md          # 可视化 + 布局约束规范
-│   └── vc_framework.md         # VC 分析框架
-└── examples/
-    ├── 02_neuromorphic_computing/
-    ├── 03_magnetic_confinement_fusion/
-    └── 04_brain_computer_interface/
+```text
+帮我安装这个 skill：https://github.com/AlphaMao1/AlphaMao_Skills/tree/main/skills/technology-mapping
 ```
 
-## License
+## 小红书讲解
 
-MIT
+[一个 Skill 搞定硬科技投资中的技术 mapping](http://xhslink.com/o/9vGoxXSqLrS)
+
+## 完整合集
+
+更多 Alpha Mao 开源 Skills 见：
+
+https://github.com/AlphaMao1/AlphaMao_Skills
