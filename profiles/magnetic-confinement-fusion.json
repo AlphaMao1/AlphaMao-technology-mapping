@@ -1,0 +1,54 @@
+{
+  "profile_version": "1",
+  "profile_id": "magnetic-confinement-fusion",
+  "topic_boundary": "Magnetic-confinement fusion lineage, major technical routes, laboratories, projects, founders, and commercialization links; exclude inertial-confinement-only programs.",
+  "target_entity_types": [
+    "person",
+    "company",
+    "lab",
+    "project",
+    "milestone",
+    "tech_concept"
+  ],
+  "target_relations": [
+    "mentorship",
+    "founded",
+    "lab",
+    "employed",
+    "spun_off",
+    "derived",
+    "evolution"
+  ],
+  "regions": [
+    "global",
+    "china"
+  ],
+  "evidence_policy": {
+    "minimum_source_refs": 1,
+    "preferred_source_types": [
+      "university_or_lab",
+      "company_primary",
+      "government_or_regulator",
+      "paper_or_thesis"
+    ],
+    "minimum_evidence_score_to_render": 0.6
+  },
+  "display_fields": [
+    "label",
+    "node_type",
+    "route",
+    "region",
+    "year"
+  ],
+  "report_view_selection": {
+    "default": "overview",
+    "required": [
+      "overview",
+      "genealogy",
+      "china"
+    ],
+    "optional": [
+      "vc"
+    ]
+  }
+}

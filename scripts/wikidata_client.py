@@ -5,8 +5,7 @@ Queries Wikidata's doctoral advisor (P184) property and related academic
 genealogy data. Used by the technology-mapping skill to establish
 mentor-student relationships.
 
-API: https://query.wikidata.org/sparql (free, no auth required)
-Coverage: ~380,000 doctoral advisor entries (as of 2026-03)
+API: https://query.wikidata.org/sparql (no API key required)
 """
 
 import requests
@@ -15,6 +14,7 @@ import json
 import logging
 import time
 from collections import OrderedDict
+from dataclasses import dataclass
 from typing import Optional
 
 logger = logging.getLogger(__name__)
@@ -27,6 +27,23 @@ CACHE_MAX_SIZE = 200 # max cached queries
 
 _last_request_time = 0.0
 _cache: OrderedDict[str, list[dict]] = OrderedDict()
+
+
+@dataclass(frozen=True)
+class SparqlResult:
+    status: str
+    bindings: list[dict]
+    error: str = ""
+    http_status: int | None = None
+    attempts: int = 1
+
+
+class WikidataQueryError(RuntimeError):
+    def __init__(self, result: SparqlResult) -> None:
+        super().__init__(result.error or result.status)
+        self.status = result.status
+        self.http_status = result.http_status
+        self.attempts = result.attempts
 
 
 def _escape_sparql(s: str) -> str:
@@ -55,8 +72,8 @@ def _cache_put(key: str, value: list[dict]) -> None:
         _cache.popitem(last=False)  # evict oldest
 
 
-def _sparql_query(query: str, use_cache: bool = True) -> list[dict]:
-    """Execute a SPARQL query against Wikidata and return bindings.
+def _sparql_query_status(query: str, use_cache: bool = True) -> SparqlResult:
+    """Execute SPARQL without conflating an empty result with transport failure.
     
     Features:
     - Rate limiting (1 req/s)
@@ -68,7 +85,8 @@ def _sparql_query(query: str, use_cache: bool = True) -> list[dict]:
     # Cache check
     key = _cache_key(query)
     if use_cache and key in _cache:
-        return _cache[key]
+        cached = _cache[key]
+        return SparqlResult("found" if cached else "not_found", cached, attempts=0)
 
     for attempt in range(MAX_RETRIES):
         # Rate limiting
@@ -86,11 +104,33 @@ def _sparql_query(query: str, use_cache: bool = True) -> list[dict]:
             _last_request_time = time.time()
 
             if r.status_code == 200:
-                data = r.json()
+                try:
+                    data = r.json()
+                except (ValueError, json.JSONDecodeError) as exc:
+                    return SparqlResult(
+                        "invalid_response",
+                        [],
+                        error=f"Wikidata returned invalid JSON: {exc}",
+                        http_status=200,
+                        attempts=attempt + 1,
+                    )
                 results = data.get("results", {}).get("bindings", [])
+                if not isinstance(results, list):
+                    return SparqlResult(
+                        "invalid_response",
+                        [],
+                        error="Wikidata JSON is missing results.bindings array",
+                        http_status=200,
+                        attempts=attempt + 1,
+                    )
                 if use_cache:
                     _cache_put(key, results)
-                return results
+                return SparqlResult(
+                    "found" if results else "not_found",
+                    results,
+                    http_status=200,
+                    attempts=attempt + 1,
+                )
 
             if r.status_code in (429, 503) and attempt < MAX_RETRIES - 1:
                 wait = 2 ** (attempt + 1)  # 2s, 4s
@@ -102,7 +142,14 @@ def _sparql_query(query: str, use_cache: bool = True) -> list[dict]:
                 continue
 
             logger.error("SPARQL query failed: HTTP %d", r.status_code)
-            return []
+            status = "network_error" if r.status_code in (429, 503) else "http_error"
+            return SparqlResult(
+                status,
+                [],
+                error=f"Wikidata HTTP {r.status_code}",
+                http_status=r.status_code,
+                attempts=attempt + 1,
+            )
 
         except requests.exceptions.Timeout:
             if attempt < MAX_RETRIES - 1:
@@ -114,13 +161,39 @@ def _sparql_query(query: str, use_cache: bool = True) -> list[dict]:
                 time.sleep(wait)
                 continue
             logger.error("SPARQL query timeout after all retries")
-            return []
+            return SparqlResult(
+                "network_error",
+                [],
+                error="Wikidata request timed out after retries",
+                attempts=attempt + 1,
+            )
 
-        except Exception as e:
+        except requests.exceptions.RequestException as e:
             logger.error("SPARQL query error: %s", e)
-            return []
+            return SparqlResult(
+                "network_error",
+                [],
+                error=f"Wikidata network error: {e}",
+                attempts=attempt + 1,
+            )
+        except Exception as e:
+            logger.error("SPARQL response error: %s", e)
+            return SparqlResult(
+                "invalid_response",
+                [],
+                error=f"Wikidata response handling error: {e}",
+                attempts=attempt + 1,
+            )
 
-    return []
+    return SparqlResult("network_error", [], error="Wikidata retries exhausted", attempts=MAX_RETRIES)
+
+
+def _sparql_query(query: str, use_cache: bool = True) -> list[dict]:
+    """Compatibility wrapper: not-found is [], failures raise WikidataQueryError."""
+    result = _sparql_query_status(query, use_cache=use_cache)
+    if result.status in {"found", "not_found"}:
+        return result.bindings
+    raise WikidataQueryError(result)
 
 
 def _extract_label(binding: dict, key: str) -> str:
@@ -147,7 +220,9 @@ def query_doctoral_advisor(person_name: str, try_chinese: bool = True) -> list[d
 
     Returns:
         List of dicts with keys: advisor_name, advisor_qid, person_qid
-        Empty list if not found.
+        Empty list only when the query succeeded with no matching record.
+        Transport/HTTP/response failures raise WikidataQueryError. New callers
+        should prefer query_doctoral_advisor_status() for explicit statuses.
     """
     safe_name = _escape_sparql(person_name)
 
@@ -183,6 +258,25 @@ def query_doctoral_advisor(person_name: str, try_chinese: bool = True) -> list[d
             "person_qid": _extract_id(b, "person"),
         })
     return results
+
+
+def query_doctoral_advisor_status(person_name: str, try_chinese: bool = True) -> dict:
+    """Structured lookup for new callers that must preserve failure semantics."""
+    try:
+        records = query_doctoral_advisor(person_name, try_chinese=try_chinese)
+    except WikidataQueryError as exc:
+        return {
+            "status": exc.status,
+            "records": [],
+            "error": str(exc),
+            "http_status": exc.http_status,
+            "attempts": exc.attempts,
+        }
+    return {
+        "status": "found" if records else "not_found",
+        "records": records,
+        "error": "",
+    }
 
 
 def query_students(advisor_name: str = None, advisor_qid: str = None) -> list[dict]:
@@ -443,9 +537,12 @@ if __name__ == "__main__":
     else:
         name = " ".join(sys.argv[1:])
         print(f"Searching doctoral advisor(s) of: {name}")
-        advisors = query_doctoral_advisor(name)
-        if advisors:
-            for a in advisors:
+        lookup = query_doctoral_advisor_status(name)
+        if lookup["status"] == "found":
+            for a in lookup["records"]:
                 print(f"  {a['person_name']} → advisor: {a['advisor_name']} ({a['advisor_qid']})")
-        else:
+        elif lookup["status"] == "not_found":
             print("  No advisor found in Wikidata")
+        else:
+            print(json.dumps(lookup, indent=2, ensure_ascii=False))
+            sys.exit(2)

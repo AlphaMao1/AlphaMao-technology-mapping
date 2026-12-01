@@ -3,7 +3,7 @@
 
 **生成日期**: 2026-03-19
 **图谱文件**: `MCF_TechMap.svg`
-**生成脚本**: `generate_techmap.py`
+**当前生成入口**: `../../scripts/render_techmap.py`（本目录 SVG 是迁移前历史输出；新项目从 canonical JSON 生成）
 
 ---
 

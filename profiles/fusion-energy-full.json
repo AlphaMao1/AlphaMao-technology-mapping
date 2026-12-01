@@ -1,0 +1,57 @@
+{
+  "profile_version": "2",
+  "profile_id": "fusion-energy-full",
+  "topic_boundary": "Full controlled fusion technology lineage across magnetic confinement (Tokamak, Spherical Tokamak, Stellarator, FRC), magneto-inertial (MTF), laser inertial confinement (ICF), and Z-pinch; linking foundational physics, national big-science facilities, chief designers/advisors, and commercial spin-offs.",
+  "target_entity_types": [
+    "person",
+    "company",
+    "lab",
+    "project",
+    "milestone",
+    "tech_concept"
+  ],
+  "target_relations": [
+    "mentorship",
+    "founded",
+    "lab",
+    "employed",
+    "spun_off",
+    "derived",
+    "evolution"
+  ],
+  "regions": [
+    "global",
+    "china"
+  ],
+  "evidence_policy": {
+    "minimum_source_refs": 1,
+    "preferred_source_types": [
+      "university_or_lab",
+      "company_primary",
+      "government_or_regulator",
+      "paper_or_thesis",
+      "openalex_or_wikidata"
+    ],
+    "minimum_evidence_score_to_render": 0.6
+  },
+  "display_fields": [
+    "label",
+    "node_type",
+    "era",
+    "route",
+    "region",
+    "year",
+    "funding"
+  ],
+  "report_view_selection": {
+    "default": "overview",
+    "required": [
+      "overview",
+      "genealogy",
+      "china"
+    ],
+    "optional": [
+      "vc"
+    ]
+  }
+}

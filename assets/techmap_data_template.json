@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "topic": "示例前沿技术",
+  "subtitle": "同一份 canonical data 选择 overview / VC / genealogy / China 视图",
+  "views": {
+    "overview": {
+      "include_profiles": ["overview"]
+    },
+    "vc": {
+      "include_profiles": ["vc"]
+    },
+    "genealogy": {
+      "include_profiles": ["genealogy"]
+    },
+    "china": {
+      "include_profiles": ["china"]
+    }
+  },
+  "groups": [
+    {
+      "id": "academic-origin",
+      "label": "学术源头",
+      "color": "#3d85c6"
+    },
+    {
+      "id": "commercial-route",
+      "label": "商业化路线",
+      "color": "#6aa84f"
+    },
+    {
+      "id": "china-route",
+      "label": "中国路线",
+      "color": "#cc4125"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "advisor-a",
+      "label": "Professor A\n领域奠基实验室",
+      "node_type": "person_overseas",
+      "group_id": "academic-origin",
+      "profiles": ["overview", "genealogy"],
+      "evidence_confidence": {
+        "level": "verified",
+        "score": 0.98,
+        "source_refs": ["SRC-001", "SRC-002"]
+      }
+    },
+    {
+      "id": "founder-a",
+      "label": "Founder A\n核心论文作者",
+      "node_type": "person_overseas",
+      "group_id": "academic-origin",
+      "profiles": ["overview", "vc", "genealogy"],
+      "vc_tags": ["🏷️ 继承"],
+      "evidence_confidence": {
+        "level": "high",
+        "score": 0.9,
+        "source_refs": ["SRC-002", "SRC-003"]
+      }
+    },
+    {
+      "id": "milestone-a",
+      "label": "2018\n关键里程碑",
+      "node_type": "milestone",
+      "group_id": "academic-origin",
+      "profiles": ["overview", "genealogy"],
+      "evidence_confidence": {
+        "level": "high",
+        "score": 0.92,
+        "source_refs": ["SRC-003"]
+      }
+    },
+    {
+      "id": "company-a",
+      "label": "Company A\n海外商业化",
+      "node_type": "company_overseas",
+      "group_id": "commercial-route",
+      "profiles": ["overview", "vc"],
+      "vc_tags": ["🏷️ 继承"],
+      "evidence_confidence": {
+        "level": "high",
+        "score": 0.9,
+        "source_refs": ["SRC-004", "SRC-005"]
+      }
+    },
+    {
+      "id": "concept-a",
+      "label": "路线 A\n关键技术差异",
+      "node_type": "tech_concept",
+      "group_id": "commercial-route",
+      "profiles": ["overview", "vc"],
+      "evidence_confidence": {
+        "level": "medium",
+        "score": 0.75,
+        "source_refs": ["SRC-003"]
+      }
+    },
+    {
+      "id": "china-advisor",
+      "label": "🇨🇳 中国学者 B\n国内实验室",
+      "node_type": "person_china",
+      "group_id": "china-route",
+      "profiles": ["overview", "vc", "genealogy", "china"],
+      "evidence_confidence": {
+        "level": "high",
+        "score": 0.88,
+        "source_refs": ["SRC-006", "SRC-007"]
+      }
+    },
+    {
+      "id": "china-founder",
+      "label": "🇨🇳 中国创始人 C\n博士团队",
+      "node_type": "person_china",
+      "group_id": "china-route",
+      "profiles": ["overview", "vc", "genealogy", "china"],
+      "vc_tags": ["🏷️ 自主"],
+      "evidence_confidence": {
+        "level": "medium",
+        "score": 0.78,
+        "source_refs": ["SRC-007"]
+      }
+    },
+    {
+      "id": "china-company",
+      "label": "🇨🇳 中国公司 C\n国内商业化",
+      "node_type": "company_china",
+      "group_id": "china-route",
+      "profiles": ["overview", "vc", "china"],
+      "vc_tags": ["🏷️ 自主"],
+      "evidence_confidence": {
+        "level": "high",
+        "score": 0.85,
+        "source_refs": ["SRC-008", "SRC-009"]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-advisor-founder",
+      "from": "advisor-a",
+      "to": "founder-a",
+      "relation_type": "mentorship",
+      "label": "PhD advisor",
+      "relation_strength": "tier1",
+      "profiles": ["overview", "genealogy"],
+      "evidence_confidence": {
+        "level": "verified",
+        "score": 0.96,
+        "source_refs": ["SRC-001", "SRC-002"]
+      }
+    },
+    {
+      "id": "edge-founder-company",
+      "from": "founder-a",
+      "to": "company-a",
+      "relation_type": "founded",
+      "label": "founded",
+      "relation_strength": "tier1",
+      "profiles": ["overview", "vc"],
+      "evidence_confidence": {
+        "level": "high",
+        "score": 0.94,
+        "source_refs": ["SRC-004", "SRC-005"]
+      }
+    },
+    {
+      "id": "edge-milestone-concept",
+      "from": "milestone-a",
+      "to": "concept-a",
+      "relation_type": "evolution",
+      "label": "技术演进",
+      "relation_strength": "tier2",
+      "profiles": ["overview"],
+      "evidence_confidence": {
+        "level": "medium",
+        "score": 0.72,
+        "source_refs": ["SRC-003"]
+      }
+    },
+    {
+      "id": "edge-china-advisor-founder",
+      "from": "china-advisor",
+      "to": "china-founder",
+      "relation_type": "mentorship",
+      "label": "PhD advisor",
+      "relation_strength": "tier1",
+      "profiles": ["overview", "vc", "genealogy", "china"],
+      "evidence_confidence": {
+        "level": "high",
+        "score": 0.86,
+        "source_refs": ["SRC-006", "SRC-007"]
+      }
+    },
+    {
+      "id": "edge-china-founder-company",
+      "from": "china-founder",
+      "to": "china-company",
+      "relation_type": "founded",
+      "label": "founded",
+      "relation_strength": "tier1",
+      "profiles": ["overview", "vc", "china"],
+      "evidence_confidence": {
+        "level": "high",
+        "score": 0.9,
+        "source_refs": ["SRC-008", "SRC-009"]
+      }
+    },
+    {
+      "id": "edge-public-citation",
+      "from": "advisor-a",
+      "to": "china-founder",
+      "relation_type": "inspired",
+      "label": "普通引用（不渲染）",
+      "relation_strength": "tier3",
+      "profiles": ["overview", "genealogy", "china"],
+      "evidence_confidence": {
+        "level": "high",
+        "score": 0.9,
+        "source_refs": ["SRC-010"]
+      }
+    }
+  ]
+}

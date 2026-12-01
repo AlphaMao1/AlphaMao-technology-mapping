@@ -2,6 +2,8 @@
 
 > 本文档定义了技术 mapping 中"什么关系值得画线"的判定标准。
 
+`relation_strength` 只描述关系对技术传承的直接程度；`evidence_confidence` 单独描述证据充分度。Tier 1 不自动等于高置信，Tier 3 也可能由高可信来源确认。两者必须分别记录。
+
 ## 三级连接强度
 
 | 级别 | 连线策略 | 说明 |
@@ -24,7 +26,7 @@
 | 同一实验室核心成员 | 同时期在同一 PI 的实验室工作（需有共事证据） | `#5b9bd5` 蓝 | "lab colleague" |
 | 同一开源项目核心 Maintainer | 均为项目 top contributors，有 merge 权限 | `#e69138` 橙 | "co-maintainer" |
 
-**证据要求**：至少 2 个独立信息源确认（如 OpenAlex + 大学官网 / LinkedIn + GitHub）。
+**证据要求**单独写入 `evidence_confidence.source_refs`。只有一个来源时仍可判关系类型，但证据等级必须如实降低；不要为了得到 Tier 1 伪造第二来源。
 
 ---
 

@@ -1,60 +1,95 @@
-# 数据 Schema
+# Canonical Tech Map Data Schema
 
-## 节点类型
+唯一数据源是 UTF-8 JSON。所有渲染器（`render_techmap.py` 与 `render_techmap_slide.py`）均只读消费同一份 canonical JSON，绝不回写或复制事实。
 
-| 类型 | shape | fillcolor | 边框色 | 说明 | 示例 |
-|------|-------|-----------|--------|------|------|
-| **海外学者** (person_overseas) | `box` | `#dae8fc` 柔蓝 | 所属流派色 | 学者、实验室负责人 | "Dennis Whyte (MIT PSFC)" |
-| **🇨🇳 中国学者** (person_china) | `box` | `#fce5cd` 柔橙 | 所属流派色 | 标注教育背景+上游 | "🇨🇳 谭熠 (清华副教授)" |
-| **海外公司** (company_overseas) | `box` (rounded) | `#d5e8d4` 柔绿 | 所属流派色 | 估值/融资+技术来源 | "CFS ($3B+)" |
-| **🇨🇳 中国公司** (company_china) | `box` (rounded) | `#f8cecc` 柔粉 | 所属流派色 | 估值/融资+技术来源 | "🇨🇳 星环聚能 (10亿A轮)" |
-| **里程碑/装置** (milestone) | `diamond` | `#fff2cc` 柔黄 | 所属流派色 | 年份+关键指标 | "T-3 (1968) Te=1keV" |
-| **技术概念** (tech_concept) | `note` | `#e1d5e7` 柔紫 | `#a64d79` | 技术路线差异描述 | "HTS 紧凑高场: REBCO 20T+" |
-| **溯源终止** (terminated) | `box` | 同类型色 | 同类型色 | ⛔ 标注终止原因 | "⛔ 领域奠基人" |
-| **时间轴** (timeline) | `plaintext` | 无 | 无 | 左侧时间刻度 | "1950s" |
+## 顶层结构
 
-> ⚠️ 节点 fillcolor 按类型固定，边框色（`color`）按所属技术流派动态分配。
-> 流派色调色板：蓝 `#3d85c6`、绿 `#6aa84f`、紫 `#8e7cc3`、红 `#cc4125`、橙 `#e69138`、灰 `#999999`。
-
-## 边类型
-
-| 类型 | Graphviz 颜色 | penwidth | Label 模板 | 连接强度 |
-|------|--------------|----------|-----------|---------|
-| **师承** (mentorship) | `#5b9bd5` 蓝 | 1.5 | "PhD advisor" / "postdoc advisor" | Tier 1 |
-| **创办** (founded) | `#27ae60` 绿 | 1.2 | "founded" / "co-founded" | Tier 1 |
-| **同一实验室** (lab) | `#5b9bd5` 蓝 | 1.2 | "lab colleague" | Tier 1 |
-| **核心维护者** (maintainer) | `#e69138` 橙 | 1.2 | "co-maintainer" | Tier 1 |
-| **大厂核心团队脱出** (spun_off) | `#27ae60` 绿 | 1.2 | "spun off from [大厂]" | Tier 1 |
-| **大厂同事** (lab_colleague_industry) | `#5b9bd5` 蓝 | 1.2 | "colleague at [大厂 Lab]" | Tier 1 |
-| **合著奠基论文** (co_authored) | `#cc4125` 红 | 1.0 | "co-authored [论文]" | Tier 2 |
-| **代码派生** (derived) | `#e69138` 橙 | 0.8 | "forked from" | Tier 2 |
-| **技术借鉴** (inspired) | `#e69138` 橙 | 0.8 | "独立发展" | Tier 2 |
-| **就职** (employed) | `#b4b4b4` 灰 | 0.7 | "at" / "joined" | Tier 1 |
-| **技术演进** (evolution) | `#999999` 灰虚线 | 0.7 | — | — |
-| **时间轴连线** (timeline) | `#cccccc` 浅灰虚线 | 0.5 | — | — |
-
-> ⚠️ Tier 3 关系（普通引用、同校不同系等）**不出现在图谱中**，详见 `connection_strength.md`。
-
-## 置信度标记
-
-当多源交叉验证未完全通过时，在节点文本中附加：
-```
-⚠️ Confidence: 70% — OpenAlex 匹配但 LinkedIn 未确认
+```json
+{
+  "schema_version": "2.0",
+  "topic": "技术主题",
+  "subtitle": "可选副标题或物理/机制主线说明",
+  "eras": [
+    {"id": "founding", "label": "理论奠基\n(1950s–70s)"},
+    {"id": "big_science", "label": "母体院所\n与大装置"},
+    {"id": "commercial", "label": "商业化公司\n与核心班底"}
+  ],
+  "sources": {
+    "SRC-001": {"title": "来源标题", "type": "university_or_lab", "url_or_locator": "..."}
+  },
+  "views": {
+    "overview": {"include_profiles": ["overview"]},
+    "vc": {"include_profiles": ["vc"]},
+    "genealogy": {"include_profiles": ["genealogy"]},
+    "china": {"include_profiles": ["china"]}
+  },
+  "groups": [
+    {
+      "id": "route-a",
+      "label": "技术路线 A",
+      "short_label": "路线 A",
+      "mechanism": "底层物理/工程取舍一句话锚点",
+      "color": "#0047AB",
+      "highlight": true
+    }
+  ],
+  "nodes": [],
+  "edges": []
+}
 ```
 
-- Wikidata P184 确认 → 85%（如有额外搜索引擎验证则 95%）
-- 2+ 来源匹配 → 80-95%
-- 仅 1 来源 → 60-70%
-- 0 来源可验证 → 不放入图谱
-- ⚠️ 诺奖获得者例外：即使只有 1 来源也保留
+- 向后兼容：`schema_version` `"1.0"` 与 `"2.0"` 均合法；`eras` 与 `sources` 为可选增强块。
+- `groups` 代表技术路线或源流学派；可在 `views` 中除必填四视图（`overview`、`vc`、`genealogy`、`china`）外按需增加汇报视图切片。
 
-## 路线特征卡格式
+## Node
 
-```markdown
-## [路线名称] 技术特征
-**核心方案**：[一句话描述]
-**关键参数**：[qubit 数、操控方式、精度等]
-**优势**：[1-2 个核心优势]
-**挑战**：[1-2 个核心挑战]
-**商业化阶段**：[实验室/原型机/量产/上市]
+```json
+{
+  "id": "founder-a",
+  "label": "Founder A\n机构 · 核心贡献",
+  "slide_label": "Founder A\n机构 · 精炼定位",
+  "node_type": "person_overseas",
+  "group_id": "route-a",
+  "era": "big_science",
+  "year": "2018",
+  "funding": "累计融资 40亿美元",
+  "highlight": false,
+  "order": 10,
+  "profiles": ["overview", "vc", "genealogy"],
+  "vc_tags": ["🏷️ 继承"],
+  "evidence_confidence": {
+    "level": "verified",
+    "score": 0.95,
+    "source_refs": ["SRC-001", "SRC-002"]
+  }
+}
 ```
+
+支持 `node_type`：
+- 人物：`person_overseas`、`person_china`
+- 母体机构与装置：`lab`、`lab_overseas`、`lab_china`、`project`、`milestone`
+- 概念机制：`tech_concept`
+- 商业主体：`company_overseas`、`company_china`
+
+## Edge
+
+```json
+{
+  "id": "advisor-founder",
+  "from": "advisor-a",
+  "to": "founder-a",
+  "relation_type": "mentorship",
+  "label": "PhD advisor",
+  "relation_strength": "tier1",
+  "profiles": ["overview", "genealogy"],
+  "evidence_confidence": {
+    "level": "verified",
+    "score": 0.96,
+    "source_refs": ["SRC-001", "SRC-002"]
+  }
+}
+```
+
+- 边方向统一为上游/来源 `from` → 下游/承接者 `to`。
+- `relation_strength`（`tier1 | tier2 | tier3`）与 `evidence_confidence`（`verified | high | medium | low` + `0..1` + `source_refs`）必须独立记录；顶层 `confidence` 禁止使用。
+- Tier 3 保存在 canonical data 中供审计，渲染器自动过滤不画线。
