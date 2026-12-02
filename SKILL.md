@@ -1,6 +1,6 @@
 ---
 name: technology-mapping
-description: "制作技术路线与商业化图谱，核对论文、团队、母体装置和公司间的来源关系，并支持全景海报与 16:9 汇报泳道双模态输出。"
+description: "Build auditable deep-tech lineage and commercialization maps (Graphviz Atlas + 16:9 slide swimlanes) verified via OpenAlex and Wikidata. 制作技术路线与商业化图谱，核对论文、团队、母体装置和公司间的来源关系，并支持全景海报与 16:9 汇报泳道双模态输出。"
 ---
 
 # Technology Mapping

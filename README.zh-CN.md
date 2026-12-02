@@ -26,7 +26,13 @@ MIT License · Python 3.10+ · Graphviz + Matplotlib
 
 ### 1. 作为 Agent Skill 使用
 
-在支持 `SKILL.md` 的 Agent 宿主中安装本仓库，提供目标前沿赛道关键词（如“磁约束核聚变”、“中性原子量子计算”）即可触发六阶段逆向溯源与出图流程。
+通过 `skills.sh` 或任意 `SKILL.md` 宿主安装本仓库：
+
+```bash
+npx skills add AlphaMao1/AlphaMao-technology-mapping
+```
+
+随后提供目标前沿赛道关键词（如“磁约束核聚变”、“中性原子量子计算”）即可触发六阶段逆向溯源与出图流程。
 
 ### 2. 独立运行双模态渲染与学术查询脚本
 
@@ -53,6 +59,20 @@ python -X utf8 scripts/render_techmap_slide.py assets/techmap_data_template.json
 - `scripts/` — `academic_lookup.py`、`wikidata_client.py`、`render_techmap.py`、`render_techmap_slide.py` 及契约测试 `test_technology_mapping_contract.py`
 - `references/` — 数据 Schema、双轴连接强度分级、VC 分析框架与视觉规范
 - `examples/` — 磁约束核聚变、脑机接口、类脑计算公开研究图谱样例
+
+## 对比与常见问题
+
+| 方案 | 源流核验纪律 | 数据与视图分离 | 输出形态 |
+| :--- | :--- | :--- | :--- |
+| 通用大模型直接问答 | 易混杂推测与未核验关系 | 无结构化真源 | 纯文本 |
+| 手工画 PPT 图谱 | 维护成本高、更新易漂移 | 多份汇报口径不一致 | 静态单页 |
+| **Technology Mapping** | OpenAlex + Wikidata P184 核验，强度×置信度双轴隔离（无 `source_refs` 禁止入图） | 唯一 Canonical `*.techmap.json` | Graphviz 全景研究图 + 16:9 汇报泳道图 |
+
+### 常见问题（FAQ）
+
+- **支持哪些运行方式？** 既可作为 Claude Code / Codex / Antigravity 的 `SKILL.md` 使用，也可直接运行 `scripts/` 下的 Python 脚本独立渲染。
+- **需要付费 API Key 吗？** 不需要，OpenAlex 与 Wikidata 均使用公开免费接口，渲染完全本地运行。
+- **如何防止模型编造师承或孵化关系？** 校验器强制检查 `source_refs`，缺少一手出处的节点与边会被拒绝，弱引用默认不进入视图。
 
 ---
 

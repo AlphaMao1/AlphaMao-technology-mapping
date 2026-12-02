@@ -26,7 +26,13 @@ This tool enforces **strict separation between canonical data and visual views**
 
 ### 1. Use as an Agent Skill
 
-Install this repository in any `SKILL.md`-compatible agent host and provide a frontier technology keyword (e.g., *"magnetic confinement fusion"*, *"neutral-atom quantum computing"*) to run the 6-stage lineage tracing and rendering pipeline.
+Install via `skills.sh` or any `SKILL.md`-compatible agent host:
+
+```bash
+npx skills add AlphaMao1/AlphaMao-technology-mapping
+```
+
+Then provide a frontier technology keyword (e.g., *"magnetic confinement fusion"*, *"neutral-atom quantum computing"*) to run the 6-stage lineage tracing and rendering pipeline.
 
 ### 2. Run Academic Lookup & Dual-Mode Renderers Directly
 
@@ -53,6 +59,20 @@ python -X utf8 scripts/render_techmap_slide.py assets/techmap_data_template.json
 - `scripts/` — `academic_lookup.py`, `wikidata_client.py`, `render_techmap.py`, `render_techmap_slide.py`, and contract tests (`test_technology_mapping_contract.py`)
 - `references/` — Canonical data schema, connection-strength taxonomy, VC framework, and visual spec
 - `examples/` — Public-domain maps for magnetic confinement fusion, brain-computer interfaces, and neuromorphic computing
+
+## Comparison & FAQ
+
+| Approach | Lineage Verification | Data vs. View Separation | Output Modes |
+| :--- | :--- | :--- | :--- |
+| Ad-hoc LLM research | Unverified summaries, mixed confidence | Prose only | Plain text |
+| Manual slide drawing | Time-intensive, breaks on updates | Duplicated facts per deck | Static slides |
+| **Technology Mapping** | OpenAlex + Wikidata P184, orthogonal strength × confidence (`no source_refs, no node`) | Single canonical `*.techmap.json` | Graphviz Research Atlas SVG + 16:9 Slide Swimlane SVG |
+
+### FAQ
+
+- **Which agent hosts are supported?** Claude Code, OpenAI Codex, Antigravity, Cursor, and standalone Python execution (`scripts/render_techmap.py`).
+- **Does it require paid API keys?** No — OpenAlex and Wikidata lookups use free public endpoints, and local Graphviz/Matplotlib rendering runs offline.
+- **How does it prevent hallucinated company or advisor links?** Every node and edge requires verifiable `source_refs`; weak citations stay in audit metadata rather than entering the rendered graph.
 
 ---
 
