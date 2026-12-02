@@ -2,39 +2,65 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Auditable deep-tech lineage and commercialization mapping engine for frontier investment research (Agent Skill + Dual-Mode Renderer).**
+**Trace who built what in frontier hard-tech — turn scattered papers, labs, and spin-offs into a clear technical lineage map.**
 
-MIT License · Python 3.10+ · Graphviz + Matplotlib
+> **[Explore a Live Example: Robot Atlas →](https://alphamao1.github.io/robot-atlas/)** — 153 robotics & embodied-AI companies, 27 technology themes, and 350 verified lineage links built with this methodology.
 
 <p>
-  <img src="./examples/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Map" width="100%">
+  <img src="./examples/exhibit_02_tech_mapping.png" alt="Magnetic Confinement Fusion Technology Lineage Map" width="100%">
 </p>
 
-## Why It Matters
+*Example: Magnetic confinement fusion — tracing how teams spun out of MIT, national labs, and big-science facilities onto competing magnet and reactor routes.*
 
-When researching frontier sectors such as fusion energy, brain-computer interfaces, neuromorphic computing, or quantum computing, funding news alone hides **why competing technical routes diverged** and **which laboratories or national big-science facilities actually spawned the founding teams**.
+## Why This Exists
 
-This tool enforces **strict separation between canonical data and visual views**: multi-source reverse tracing produces a single auditable `*.techmap.json`, which renders cleanly into both a **full-resolution research atlas (Graphviz SVG)** and a **16:9 executive swimlane matrix (Matplotlib Slide SVG)**.
+When evaluating frontier hard-tech — fusion energy, robotics, brain-computer interfaces, neuromorphic chips, or quantum computing — **team fit is usually the single most important question**.
 
-## Design Guardrails
+What a team can build next is heavily shaped by what they actually built before. Their past lab, advisor, or engineering apparatus often explains **why they picked one technical route over another** — and where their company is likely to stand five years from now.
 
-1. **Orthogonal Strength vs. Confidence Axes**: Every edge separates `relation_strength` (`tier1 | tier2 | tier3` — how direct the technical lineage is) from `evidence_confidence` (`{level, score, source_refs}` — how verified the evidence is). **Nodes or edges without `source_refs` are rejected**; `tier3` citations remain for audit only and never clutter the graph.
-2. **Three Hard-Tech Lineage Carriers**: Goes beyond PhD advisor lookups by covering academic mentorship (OpenAlex + Wikidata P184), national labs / big-science apparatus spin-offs (`lab` / `spun_off`), and industry-academia serial entrepreneurship.
-3. **Single Canonical JSON, Multiple Views**: `overview`, `vc`, `genealogy`, and `china` are pure view selections over the same canonical graph — never duplicated fact sets. Wikidata lookups explicitly distinguish `not_found` from `network_error`.
+Funding news only gives you a flat list of startups. Putting the real picture together manually means days of jumping across Google Scholar, university pages, conference proceedings, and startup databases just to draw one brittle slide.
+
+**Technology Mapping** turns that multi-day lookup into a structured, repeatable workflow:
+
+- **Trace in both directions** — start from seminal papers and mother labs to see every spin-off, AND work backward from funded startups and founders to uncover their real academic and national-lab roots.
+- **See why technical routes split** — connect papers, mother labs/apparatuses, key people, and commercial companies on one map so route divergence and team pedigree are obvious at a glance.
+- **Flag gaps honestly instead of guessing** — if a founder's lineage cannot be verified from a real source, it is marked as an open node rather than filled in with AI guesswork.
+- **One map, two formats** — generate both a full-resolution **Research Atlas** for deep study and a clean **16:9 Swimlane Slide** ready for investment committee decks.
 
 ## Quickstart
 
-### 1. Use as an Agent Skill
+### Use with Your AI Agent
 
-Install via `skills.sh` or any `SKILL.md`-compatible agent host:
+Install the skill into Claude Code, Codex, Cursor, or any `SKILL.md`-compatible agent:
 
 ```bash
 npx skills add AlphaMao1/AlphaMao-technology-mapping
 ```
 
-Then provide a frontier technology keyword (e.g., *"magnetic confinement fusion"*, *"neutral-atom quantum computing"*) to run the 6-stage lineage tracing and rendering pipeline.
+Then ask your agent to map a frontier sector — for example:
 
-### 2. Run Academic Lookup & Dual-Mode Renderers Directly
+> *"Map the technical lineage and commercial spin-offs in magnetic confinement fusion, covering key mother labs, route branches, and both US and China teams."*
+
+### Public Examples in This Repo
+
+- **[Robot Atlas (Interactive Web Demo)](https://alphamao1.github.io/robot-atlas/)** ([repo](https://github.com/AlphaMao1/robot-atlas)) — 153 companies, 27 themes, 350 links
+- [`examples/03_magnetic_confinement_fusion/`](examples/03_magnetic_confinement_fusion) — Magnetic confinement fusion lineage & commercialization
+- [`examples/04_brain_computer_interface/`](examples/04_brain_computer_interface) — Invasive vs. non-invasive BCI technical branches
+- [`examples/02_neuromorphic_computing/`](examples/02_neuromorphic_computing) — Neuromorphic computing labs and commercial spin-offs
+
+---
+
+## For AI Agents & Developers
+
+### Verification Guardrails & Architecture
+
+1. **Orthogonal Strength vs. Confidence Axes**: Every edge separates `relation_strength` (`tier1 | tier2 | tier3` — how direct the technical lineage is) from `evidence_confidence` (`{level, score, source_refs}` — how verified the evidence is). Nodes or edges without `source_refs` are rejected; weak `tier3` citations remain in audit metadata and do not clutter rendered maps.
+2. **Three Hard-Tech Lineage Carriers**: Covers academic mentorship (OpenAlex + Wikidata P184), national labs and big-science apparatus spin-offs (`lab` / `spun_off`), and industry-academia serial entrepreneurship.
+3. **Single Canonical Data, Multiple Views**: All views (`overview`, `vc`, `genealogy`, `china`) render from one canonical `*.techmap.json` rather than duplicated deck copies. Wikidata lookups explicitly distinguish `not_found` from `network_error`.
+
+### Standalone Python CLI
+
+Requires Python 3.10+, Graphviz, and Matplotlib (no paid API keys required — uses free OpenAlex and Wikidata endpoints, with offline local rendering):
 
 ```bash
 # Structured academic & PhD advisor lookup (OpenAlex + Wikidata P184)
@@ -46,35 +72,26 @@ python -X utf8 scripts/render_techmap.py assets/techmap_data_template.json \
   --output-svg output/demo.overview.svg \
   --qa-png output/demo.overview.qa.png
 
-# Render 16:9 slide swimlane matrix (horizontal routes, vertical generations, zero crossing clutter)
+# Render 16:9 executive swimlane slide (horizontal routes, vertical generations)
 python -X utf8 scripts/render_techmap_slide.py assets/techmap_data_template.json \
   --view overview \
   --output-svg output/demo.overview.slide.svg \
   --qa-png output/demo.overview.slide.qa.png
 ```
 
-## Repository Structure & Public Examples
+### Repository Layout
 
-- `SKILL.md` — Full agent tracing protocol and verification rules
+- `SKILL.md` — 6-stage agent tracing protocol and verification rules
 - `scripts/` — `academic_lookup.py`, `wikidata_client.py`, `render_techmap.py`, `render_techmap_slide.py`, and contract tests (`test_technology_mapping_contract.py`)
-- `references/` — Canonical data schema, connection-strength taxonomy, VC framework, and visual spec
-- `examples/` — Public-domain maps for magnetic confinement fusion, brain-computer interfaces, and neuromorphic computing
-- **Live Interactive Web Exhibit**: **[Robot Atlas](https://alphamao1.github.io/robot-atlas/)** ([source repository](https://github.com/AlphaMao1/robot-atlas)) — Interactive robotics & embodied-AI lineage map covering 153 companies, 27 technology themes, and 350 links
-
-## Comparison & FAQ
-
-| Approach | Lineage Verification | Data vs. View Separation | Output Modes |
-| :--- | :--- | :--- | :--- |
-| Ad-hoc LLM research | Unverified summaries, mixed confidence | Prose only | Plain text |
-| Manual slide drawing | Time-intensive, breaks on updates | Duplicated facts per deck | Static slides |
-| **Technology Mapping** | OpenAlex + Wikidata P184, orthogonal strength × confidence (`no source_refs, no node`) | Single canonical `*.techmap.json` | Graphviz Research Atlas SVG + 16:9 Slide Swimlane SVG |
+- `references/` — Canonical JSON schema, connection-strength taxonomy, VC analysis framework, and visual spec
+- `examples/` — Public-domain lineage maps (fusion, BCI, neuromorphic computing)
 
 ### FAQ
 
-- **Which agent hosts are supported?** Claude Code, OpenAI Codex, Antigravity, Cursor, and standalone Python execution (`scripts/render_techmap.py`).
-- **Does it require paid API keys?** No — OpenAlex and Wikidata lookups use free public endpoints, and local Graphviz/Matplotlib rendering runs offline.
-- **How does it prevent hallucinated company or advisor links?** Every node and edge requires verifiable `source_refs`; weak citations stay in audit metadata rather than entering the rendered graph.
+- **Which agent hosts are supported?** Claude Code, OpenAI Codex, Cursor, Kiro, and standalone Python CLI execution.
+- **Does it require paid API keys?** No — OpenAlex and Wikidata use public free endpoints, and Graphviz/Matplotlib rendering runs locally.
+- **How does it prevent hallucinated advisor or spin-off links?** Validators enforce verifiable `source_refs` on every node and edge; unverified links are flagged as orphan nodes instead of silently fabricated.
 
 ---
 
-Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · More projects at [github.com/AlphaMao1](https://github.com/AlphaMao1) · Released under the [MIT License](LICENSE).
+Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · More open-source investment tools at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](LICENSE).
