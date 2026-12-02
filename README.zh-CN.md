@@ -59,6 +59,7 @@ python -X utf8 scripts/render_techmap_slide.py assets/techmap_data_template.json
 - `scripts/` — `academic_lookup.py`、`wikidata_client.py`、`render_techmap.py`、`render_techmap_slide.py` 及契约测试 `test_technology_mapping_contract.py`
 - `references/` — 数据 Schema、双轴连接强度分级、VC 分析框架与视觉规范
 - `examples/` — 磁约束核聚变、脑机接口、类脑计算公开研究图谱样例
+- **在线交互图谱案例**：**[Robot Atlas · 机器人技术与公司图谱](https://alphamao1.github.io/robot-atlas/)**（[源码仓库](https://github.com/AlphaMao1/robot-atlas)）——收录 153 家公司、27 项技术主题与 350 条技术关联的二维交互全景图
 
 ## 对比与常见问题
 
@@ -76,4 +77,4 @@ python -X utf8 scripts/render_techmap_slide.py assets/techmap_data_template.json
 
 ---
 
-Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab/blob/main/README.zh-CN.md) · Released under the [MIT License](LICENSE).
+隶属 [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab/blob/main/README.zh-CN.md) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](LICENSE)。

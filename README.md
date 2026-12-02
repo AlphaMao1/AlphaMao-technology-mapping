@@ -59,6 +59,7 @@ python -X utf8 scripts/render_techmap_slide.py assets/techmap_data_template.json
 - `scripts/` — `academic_lookup.py`, `wikidata_client.py`, `render_techmap.py`, `render_techmap_slide.py`, and contract tests (`test_technology_mapping_contract.py`)
 - `references/` — Canonical data schema, connection-strength taxonomy, VC framework, and visual spec
 - `examples/` — Public-domain maps for magnetic confinement fusion, brain-computer interfaces, and neuromorphic computing
+- **Live Interactive Web Exhibit**: **[Robot Atlas](https://alphamao1.github.io/robot-atlas/)** ([source repository](https://github.com/AlphaMao1/robot-atlas)) — Interactive robotics & embodied-AI lineage map covering 153 companies, 27 technology themes, and 350 links
 
 ## Comparison & FAQ
 
@@ -76,4 +77,4 @@ python -X utf8 scripts/render_techmap_slide.py assets/techmap_data_template.json
 
 ---
 
-Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · Released under the [MIT License](LICENSE).
+Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab) · More projects at [github.com/AlphaMao1](https://github.com/AlphaMao1) · Released under the [MIT License](LICENSE).
